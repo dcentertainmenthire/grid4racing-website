@@ -81,6 +81,65 @@
     max-height: 500px;
     object-fit: contain;
 }
+
+.rig-showcase-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    width: 100%;
+    max-width: 1100px;
+    margin: 50px auto 0;
+}
+
+.rig-showcase .rig-photo {
+    max-height: none;
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.rig-showcase-copy .tag {
+    margin-bottom: 14px;
+}
+
+.rig-showcase-copy h3 {
+    font-size: 30px;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.rig-showcase-copy p {
+    color: #bbb;
+    line-height: 1.8;
+    margin: 18px 0 22px;
+}
+
+.rig-showcase-copy ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.rig-showcase-copy li {
+    color: #ddd;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 11px 0 11px 16px;
+    border-left: 3px solid #ed2929;
+    margin-bottom: 8px;
+    background: #171717;
+}
+
+@media (max-width: 750px) {
+    .rig-showcase-row {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .rig-showcase-copy h3 {
+        font-size: 25px;
+    }
+}
   footer .logo {
     text-align: center;
     display: flex;
@@ -109,6 +168,7 @@ nav a:hover{color:#ff3030}
 .hero{min-height:590px;display:flex;align-items:center;padding:85px 9%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 50%,#481010 0%,#190a0a 35%,#090909 75%)}
 .hero:after{content:"";position:absolute;right:-90px;top:100px;width:440px;height:440px;border:35px solid #ffffff08;border-radius:50%;box-shadow:0 0 0 45px #ffffff05,0 0 0 90px #ffffff04}
 .hero-content{max-width:690px;position:relative;z-index:2}
+.hero-photo{position:absolute;top:0;right:0;z-index:1;width:54%;height:100%;object-fit:cover;object-position:50% 42%;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%)}
 .tag{color:#ff4444;font-weight:bold;letter-spacing:4px;font-size:12px;margin-bottom:20px}
 h1{font-size:clamp(55px,9vw,100px);font-weight:1000;line-height:.91;letter-spacing:-5px;font-style:italic}
 h1 span{color:#f32b2b}
@@ -144,6 +204,12 @@ section{padding:85px 8%}
 .event{padding:28px;background:#171717;border-left:3px solid #ed2929;border-radius:4px}
 .event h3{margin-bottom:10px;font-size:19px}
 .event p{color:#aaa;font-size:13px;line-height:1.7}
+.hotlap{background:linear-gradient(135deg,#3a0d0d,#101010 70%);border-top:1px solid #292929;border-bottom:1px solid #292929;text-align:center}
+.hotlap-wrap{max-width:760px;margin:auto}
+.hotlap h2{font-size:clamp(36px,6vw,60px);line-height:1;font-style:italic;font-weight:1000;letter-spacing:-2px}
+.hotlap h2 span{color:#f32b2b}
+.hotlap p{color:#ccc;line-height:1.8;margin:22px auto 0;max-width:620px}
+.hotlap .hotlap-challenge{color:#fff;font-size:20px;font-weight:bold;margin-bottom:30px}
 .booking{background:linear-gradient(135deg,#250c0c,#101010 65%)}
 .booking-wrap{max-width:760px;margin:auto}
 .booking form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -158,12 +224,16 @@ input:focus,select:focus,textarea:focus{outline:1px solid #ed2929}
 footer{padding:40px 8%;background:#050505;text-align:center;border-top:1px solid #292929}
 footer .logo{margin-bottom:15px}
 footer p{color:#888;font-size:12px;line-height:1.8}
+@media(max-width:1000px){
+.hero{flex-direction:column;align-items:flex-start;padding-bottom:0}
+.hero-photo{position:relative;width:100vw;margin:45px 0 0;left:50%;right:auto;transform:translateX(-50%);height:auto;aspect-ratio:1;max-height:720px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%);mask-image:linear-gradient(to bottom,transparent,#000 22%)}
+}
 @media(max-width:750px){
 header{padding:0 5%;height:auto;min-height:70px}
 nav{gap:12px;font-size:10px}
 .logo{font-size:20px}
 header .btn{display:none}
-.hero{min-height:550px;padding:70px 7%}
+.hero{min-height:550px;padding:70px 7% 0}
 h1{letter-spacing:-3px}
 .stats{padding:23px 3%}
 .stats strong{font-size:20px}
@@ -203,6 +273,7 @@ section{padding:65px 6%}
 <a href="#rigs" class="btn-outline">EXPLORE THE RIGS</a>
 </div>
 </div>
+<img class="hero-photo" src="grid4-setup.jpg" width="1400" height="2487" alt="Inside the GRID 4 setup: three racing simulators in a row with GRID 4 on their screens, under blue hexagon lights">
 </div>
 
 <div class="stats">
@@ -221,6 +292,9 @@ section{padding:65px 6%}
   <div class="rig-showcase">
     <img src="grid4-rig-01.png" alt="GRID 4 Racing simulator experience">
 
+    <div class="rig-showcase-row">
+    <img class="rig-photo" src="grid4-rig-02-1400.jpg" srcset="grid4-rig-02-700.jpg 700w, grid4-rig-02-1400.jpg 1400w" sizes="(max-width: 750px) 88vw, 530px" width="1400" height="1591" loading="lazy" alt="GRID 4 racing simulators lined up under blue lighting, with ultra-wide screens, steering wheels, pedals and racing seats">
+
     <div class="rig-showcase-copy">
       <div class="tag">THE GRID 4 EXPERIENCE</div>
       <h3>CHALLENGE YOUR FRIENDS. CLAIM THE PODIUM.</h3>
@@ -234,6 +308,7 @@ section{padding:65px 6%}
       </ul>
 
       <a href="#booking" class="btn">BOOK YOUR RACE</a>
+    </div>
     </div>
   </div>
 </section>
@@ -264,6 +339,16 @@ section{padding:65px 6%}
 </div>
 </section>
 
+<section class="hotlap" id="hotlap">
+<div class="hotlap-wrap">
+<div class="tag">THE GRAND FINALE</div>
+<h2>THE SILVERSTONE <span>HOTLAP.</span></h2>
+<p>Every GRID 4 session ends the same way: a hotlap of Silverstone, against the clock. Your time goes up against everyone who has ever raced with us, from every party and every event.</p>
+<p class="hotlap-challenge">Are you the fastest GRID 4 racer of all time?</p>
+<a href="#booking" class="btn">BOOK YOUR SHOT</a>
+</div>
+</section>
+
 <section id="events">
 <div class="section-title">
 <div class="tag">YOUR EVENT. OUR TRACK.</div>
@@ -281,14 +366,14 @@ section{padding:65px 6%}
   <div class="section-title">
     <div class="tag">SIMPLE. CLEAR. READY TO RACE.</div>
     <h2>CHOOSE YOUR RACE EXPERIENCE</h2>
-    <p>Get your friends together and take on the GRID 4 challenge.</p>
+    <p>Get your friends together and take on the GRID 4 challenge. Every session finishes with the Silverstone Hotlap.</p>
   </div>
 
   <div class="pricing-grid">
     <div class="price-card">
       <div class="tag">THE QUICK RACE</div>
       <h3>1 HOUR</h3>
-      <div class="price">£150</div>
+      <div class="price">£200</div>
       <p>One hour of competitive racing action.</p>
       <a href="#booking" class="btn">BOOK NOW</a>
     </div>
@@ -296,16 +381,16 @@ section{padding:65px 6%}
     <div class="price-card popular">
       <div class="tag">MOST POPULAR</div>
       <h3>2 HOURS</h3>
-      <div class="price">£250</div>
+      <div class="price">£300</div>
       <p>Double the time. More racing. More competition.</p>
       <a href="#booking" class="btn">BOOK NOW</a>
     </div>
 
     <div class="price-card">
       <div class="tag">THE FULL EXPERIENCE</div>
-      <h3>PRIVATE HIRE</h3>
-      <div class="price">£400</div>
-      <p>Four hours of private GRID 4 Racing entertainment.</p>
+      <h3>DAY HIRE</h3>
+      <div class="price">£500</div>
+      <p>A full day of private GRID 4 Racing entertainment.</p>
       <a href="#booking" class="btn">BOOK NOW</a>
     </div>
   </div>
